@@ -8,7 +8,6 @@
   const noResults = document.getElementById("no-results");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const TRANSITION_MS = reducedMotion.matches ? 1 : 1100;
-  const EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
   const WHEEL_THRESHOLD = 36;
   const WHEEL_IDLE_MS = 220;
   let activeIndex = 0;
@@ -30,45 +29,36 @@
     const previousIndex = activeIndex;
     const previous = slides[previousIndex];
     const next = slides[nextIndex];
-    const direction = nextIndex > previousIndex ? 1 : -1;
-    const distance = direction > 0 ? 105 : -105;
+    const forward = nextIndex > previousIndex;
 
     transitioning = true;
     activeIndex = nextIndex;
-    next.inert = false;
-    next.setAttribute("aria-hidden", "false");
+
+    // Put the incoming panel in its off-screen starting position, make it
+    // paint once, then let the CSS transform transition carry it upward.
+    next.classList.remove("is-active", "is-before");
     next.style.visibility = "visible";
     next.style.zIndex = "3";
-    previous.style.visibility = "visible";
-    previous.style.zIndex = "2";
-    previous.inert = true;
-    previous.setAttribute("aria-hidden", "true");
-    setProgress();
+    next.inert = false;
+    next.setAttribute("aria-hidden", "false");
+    void next.offsetHeight;
 
-    // Animate the actual panels, not just the progress indicator. The incoming
-    // panel travels up from below; the outgoing panel travels up and away.
-    const incoming = next.animate(
-      [{ transform: `translate3d(0, ${distance}%, 0)` }, { transform: "translate3d(0, 0, 0)" }],
-      { duration: TRANSITION_MS, easing: EASING, fill: "both" }
-    );
-    const outgoing = previous.animate(
-      [{ transform: "translate3d(0, 0, 0)" }, { transform: `translate3d(0, ${-distance}%, 0)` }],
-      { duration: TRANSITION_MS, easing: EASING, fill: "both" }
-    );
-
-    Promise.all([incoming.finished, outgoing.finished]).catch(() => {}).then(() => {
-      incoming.cancel();
-      outgoing.cancel();
-      previous.classList.remove("is-active", "is-before");
-      if (direction > 0) previous.classList.add("is-before");
-      next.classList.remove("is-before");
+    requestAnimationFrame(() => {
       next.classList.add("is-active");
+      previous.classList.remove("is-active");
+      previous.classList.toggle("is-before", forward);
       previous.style.visibility = "";
       previous.style.zIndex = "";
+      previous.inert = true;
+      previous.setAttribute("aria-hidden", "true");
+      setProgress();
+    });
+
+    window.setTimeout(() => {
       next.style.visibility = "";
       next.style.zIndex = "";
       transitioning = false;
-    });
+    }, TRANSITION_MS + 40);
   }
 
   function resetWheelGesture() {
@@ -92,6 +82,7 @@
     const direction = Math.sign(event.deltaY);
     if (wheelDirection && direction !== wheelDirection) {
       wheelTotal = 0;
+      wheelGestureTriggered = false;
     }
     wheelDirection = direction;
     wheelTotal += Math.abs(event.deltaY);
@@ -99,8 +90,6 @@
     window.clearTimeout(wheelIdleTimer);
     wheelIdleTimer = window.setTimeout(resetWheelGesture, WHEEL_IDLE_MS);
 
-    // Trackpads and mouse wheels can emit many small events. Let the gesture
-    // accumulate naturally, then advance only one panel for that gesture.
     if (!transitioning && !wheelGestureTriggered && wheelTotal >= WHEEL_THRESHOLD) {
       wheelGestureTriggered = true;
       goToSlide(activeIndex + direction);
