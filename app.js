@@ -15,6 +15,7 @@
   let transitioning = false;
   let wheelTotal = 0;
   let wheelDirection = 0;
+  let wheelGestureTriggered = false;
   let wheelIdleTimer = null;
   let touchStartY = null;
 
@@ -73,6 +74,7 @@
   function resetWheelGesture() {
     wheelTotal = 0;
     wheelDirection = 0;
+    wheelGestureTriggered = false;
     wheelIdleTimer = null;
   }
 
@@ -99,7 +101,8 @@
 
     // Trackpads and mouse wheels can emit many small events. Let the gesture
     // accumulate naturally, then advance only one panel for that gesture.
-    if (!transitioning && wheelTotal >= WHEEL_THRESHOLD) {
+    if (!transitioning && !wheelGestureTriggered && wheelTotal >= WHEEL_THRESHOLD) {
+      wheelGestureTriggered = true;
       goToSlide(activeIndex + direction);
       wheelTotal = 0;
     }
