@@ -1,0 +1,12 @@
+/* Shared Luna tutorial link. Include this stylesheet in any Hrmnx service. */
+.luna-tutorial-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:.65rem;
+  min-height:42px;padding:0 16px;border:1px solid #202124;border-radius:7px;
+  background:#17191b;color:#fff;font:600 12px/1 Inter,Arial,sans-serif;
+  letter-spacing:.005em;text-decoration:none;cursor:pointer;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.luna-tutorial-button:hover{background:#303438;border-color:#555b60;transform:translateY(-1px);box-shadow:0 5px 16px rgba(0,0,0,.12)}
+.luna-tutorial-button:focus-visible{outline:2px solid #858d94;outline-offset:3px}
+.luna-tutorial-button svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.luna-tutorial-button{transition:none}}
