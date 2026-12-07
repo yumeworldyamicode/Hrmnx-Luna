@@ -15,13 +15,11 @@
 </head>
 <body>
   <main class="presentation" aria-label="Luna introduction to Clear">
-    <section class="slide intro-slide" id="intro" aria-labelledby="intro-title">
+    <section class="slide intro-slide is-active" id="intro" aria-labelledby="intro-title" aria-hidden="false">
       <div class="slide-top">
         <a class="wordmark luna-wordmark" href="#intro" aria-label="Luna home">luna<span>.</span></a>
-        <span class="slide-count">01 <i>/</i> 03</span>
       </div>
       <div class="intro-copy reveal">
-        <p class="eyebrow">YOUR HRMNX GUIDE</p>
         <h1 id="intro-title">Hello, I'm Luna.</h1>
         <p class="intro-subtitle">A little help goes a long way.</p>
       </div>
@@ -31,16 +29,14 @@
       </button>
     </section>
 
-    <section class="slide clear-slide" id="welcome" aria-labelledby="welcome-title">
+    <section class="slide clear-slide" id="welcome" aria-labelledby="welcome-title" aria-hidden="true" inert>
       <div class="clear-grain" aria-hidden="true"></div>
       <div class="slide-top">
         <a class="wordmark clear-wordmark" href="#intro" aria-label="Luna home">luna<span>.</span></a>
-        <span class="slide-count">02 <i>/</i> 03</span>
       </div>
       <div class="chrome-orbit orbit-one" aria-hidden="true"></div>
       <div class="chrome-orbit orbit-two" aria-hidden="true"></div>
       <div class="welcome-copy reveal">
-        <p class="eyebrow clear-eyebrow">A GUIDE TO HRMNX CLEAR</p>
         <h2 id="welcome-title">Welcome to <span class="chrome-text">Clear.</span></h2>
         <p>All the things worth knowing, made easier to find.</p>
       </div>
@@ -50,15 +46,13 @@
       </button>
     </section>
 
-    <section class="slide library-slide" id="library" aria-labelledby="library-title">
+    <section class="slide library-slide" id="library" aria-labelledby="library-title" aria-hidden="true" inert>
       <div class="library-shell">
         <header class="library-header">
           <a class="wordmark library-wordmark" href="#intro" aria-label="Luna home">luna<span>.</span></a>
-          <span class="library-service">CLEAR KNOWLEDGE DATABASE</span>
         </header>
 
         <div class="library-content reveal">
-          <p class="eyebrow">LUNA FOR CLEAR</p>
           <h2 id="library-title">Look for anything.</h2>
           <p class="library-description">Find a guide, understand a feature, or discover something new about Clear.</p>
 
@@ -105,6 +99,6 @@
       </div>
     </section>
   </main>
-  <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+  <div class="progress-track" role="progressbar" aria-label="Presentation progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span id="progress-bar"></span></div>
 </body>
 </html>
