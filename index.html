@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Luna helps you discover and understand Hrmnx Clear.">
+  <title>Luna for Clear</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="presentation" aria-label="Luna introduction to Clear">
+    <section class="slide intro-slide" id="intro" aria-labelledby="intro-title">
+      <div class="slide-top">
+        <a class="wordmark luna-wordmark" href="#intro" aria-label="Luna home">luna<span>.</span></a>
+        <span class="slide-count">01 <i>/</i> 03</span>
+      </div>
+      <div class="intro-copy reveal">
+        <p class="eyebrow">YOUR HRMNX GUIDE</p>
+        <h1 id="intro-title">Hello, I'm Luna.</h1>
+        <p class="intro-subtitle">A little help goes a long way.</p>
+      </div>
+      <button class="scroll-cue" type="button" data-next-slide aria-label="Scroll to the next slide">
+        <span>SCROLL DOWN</span>
+        <svg class="scroll-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
+      </button>
+    </section>
+
+    <section class="slide clear-slide" id="welcome" aria-labelledby="welcome-title">
+      <div class="clear-grain" aria-hidden="true"></div>
+      <div class="slide-top">
+        <a class="wordmark clear-wordmark" href="#intro" aria-label="Luna home">luna<span>.</span></a>
+        <span class="slide-count">02 <i>/</i> 03</span>
+      </div>
+      <div class="chrome-orbit orbit-one" aria-hidden="true"></div>
+      <div class="chrome-orbit orbit-two" aria-hidden="true"></div>
+      <div class="welcome-copy reveal">
+        <p class="eyebrow clear-eyebrow">A GUIDE TO HRMNX CLEAR</p>
+        <h2 id="welcome-title">Welcome to <span class="chrome-text">Clear.</span></h2>
+        <p>All the things worth knowing, made easier to find.</p>
+      </div>
+      <button class="scroll-cue clear-scroll-cue" type="button" data-next-slide aria-label="Explore the tutorial library">
+        <span>SCROLL TO EXPLORE</span>
+        <svg class="scroll-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
+      </button>
+    </section>
+
+    <section class="slide library-slide" id="library" aria-labelledby="library-title">
+      <div class="library-shell">
+        <header class="library-header">
+          <a class="wordmark library-wordmark" href="#intro" aria-label="Luna home">luna<span>.</span></a>
+          <span class="library-service">CLEAR KNOWLEDGE DATABASE</span>
+        </header>
+
+        <div class="library-content reveal">
+          <p class="eyebrow">LUNA FOR CLEAR</p>
+          <h2 id="library-title">Look for anything.</h2>
+          <p class="library-description">Find a guide, understand a feature, or discover something new about Clear.</p>
+
+          <form class="search-form" role="search" id="tutorial-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <label class="visually-hidden" for="search-input">Search Luna tutorials</label>
+            <input id="search-input" name="q" type="search" placeholder="Search for a tutorial..." autocomplete="off">
+            <kbd>/</kbd>
+          </form>
+
+          <div class="recommended-heading">
+            <h3>Recommended topics</h3>
+            <span>THE CLEAR COLLECTION</span>
+          </div>
+          <div class="topic-grid" id="topic-grid">
+            <article class="topic-card" data-search="getting started introduction basics clear">
+              <span class="topic-number">01</span>
+              <div><h4>Getting started</h4><p>Get to know Clear and find your way around.</p></div>
+              <span class="topic-status">COMING SOON</span>
+            </article>
+            <article class="topic-card" data-search="demos demo prodem music">
+              <span class="topic-number">02</span>
+              <div><h4>Understanding DEMs</h4><p>Learn about demos and how they work in Clear.</p></div>
+              <span class="topic-status">COMING SOON</span>
+            </article>
+            <article class="topic-card" data-search="playlist playlists create edit artwork">
+              <span class="topic-number">03</span>
+              <div><h4>Managing playlists</h4><p>Learn how to create and personalise a playlist.</p></div>
+              <span class="topic-status">COMING SOON</span>
+            </article>
+            <article class="topic-card" data-search="lyrics lyrics panel artist profiles">
+              <span class="topic-number">04</span>
+              <div><h4>Explore artist features</h4><p>Discover profiles, lyrics and more.</p></div>
+              <span class="topic-status">COMING SOON</span>
+            </article>
+          </div>
+          <p class="no-results" id="no-results" hidden>No topics match that search yet.</p>
+        </div>
+
+        <footer class="library-footer">
+          <span>Need a little direction? That's what I'm here for.</span>
+          <span class="provider-credit">Luna is provided by <strong>Archionary</strong>.</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+</body>
+</html>
